@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Memos Quick Note – Settings</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 14px;
+      color: #333;
+      background: #f6f8fa;
+      min-height: 100vh;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 40px 16px;
+    }
+
+    .card {
+      background: #fff;
+      border: 1px solid #d0d7de;
+      border-radius: 8px;
+      width: 100%;
+      max-width: 480px;
+      padding: 24px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid #eee;
+    }
+
+    .card-header img {
+      width: 28px;
+      height: 28px;
+    }
+
+    .card-header h1 {
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .field {
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      font-size: 13px;
+      margin-bottom: 6px;
+      color: #333;
+    }
+
+    .field-hint {
+      font-size: 12px;
+      color: #666;
+      margin-bottom: 6px;
+      line-height: 1.4;
+    }
+
+    input[type="text"],
+    input[type="url"],
+    input[type="password"],
+    select {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #d0d7de;
+      border-radius: 6px;
+      font-size: 13px;
+      font-family: inherit;
+      color: #333;
+      background: #fff;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    input:focus,
+    select:focus {
+      border-color: #4A90D9;
+      box-shadow: 0 0 0 3px rgba(74, 144, 217, 0.15);
+    }
+
+    input.error {
+      border-color: #cf222e;
+    }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid #eee;
+    }
+
+    button {
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.15s, opacity 0.15s;
+    }
+
+    .btn-primary {
+      background: #4A90D9;
+      color: white;
+      border: 1px solid #2a6fa8;
+    }
+
+    .btn-primary:hover {
+      background: #3578c0;
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      background: #f6f8fa;
+      color: #333;
+      border: 1px solid #d0d7de;
+    }
+
+    .btn-secondary:hover {
+      background: #eef1f4;
+    }
+
+    .toast {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      padding: 6px 10px;
+      border-radius: 6px;
+      margin-left: auto;
+    }
+
+    .toast.success {
+      display: flex;
+      color: #1a7f37;
+      background: #dafbe1;
+    }
+
+    .toast.error {
+      display: flex;
+      color: #cf222e;
+      background: #ffebe9;
+    }
+
+    .toast.testing {
+      display: flex;
+      color: #4A90D9;
+      background: #ddf4ff;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="card-header">
+      <img src="icons/icon.svg" alt="">
+      <h1>Memos Quick Note – Settings</h1>
+    </div>
+
+    <form id="settingsForm">
+      <div class="field">
+        <label for="mortisHost">Mortis hostname</label>
+        <div class="field-hint">The base URL of your mortis instance, e.g. <code>https://mortis.example.com</code></div>
+        <input type="url" id="mortisHost" name="mortisHost" placeholder="https://mortis.example.com" autocomplete="off" spellcheck="false">
+      </div>
+
+      <div class="field">
+        <label for="apiKey">Memos API key</label>
+        <div class="field-hint">Your access token from Memos → Settings → API Tokens</div>
+        <input type="password" id="apiKey" name="apiKey" placeholder="Paste your access token here" autocomplete="off" spellcheck="false">
+      </div>
+
+      <div class="field">
+        <label for="visibility">Default visibility</label>
+        <select id="visibility" name="visibility">
+          <option value="PRIVATE">Private</option>
+          <option value="PROTECTED">Protected (signed-in users)</option>
+          <option value="PUBLIC">Public</option>
+        </select>
+      </div>
+
+      <div class="actions">
+        <button type="submit" class="btn-primary" id="saveBtn">Save</button>
+        <button type="button" class="btn-secondary" id="testBtn">Test connection</button>
+        <div class="toast" id="toast"></div>
+      </div>
+    </form>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>
